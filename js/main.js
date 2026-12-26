@@ -2,11 +2,11 @@
   'use strict';
 
   /* ---------- Настройки: меняются в одном месте ---------- */
-  // Пустая строка убирает контакт со всего сайта
+  // Пустая строка убирает контакт со всего сайта, 'soon' показывает его без ссылки
   const CONTACTS = {
     telegram: 'https://t.me/Elena_99_88',  // из профиля Елены в Telegram
-    whatsapp: '',                          // TODO: https://wa.me/ и номер без «+»
-    max: 'https://max.ru',                 // TODO: временно главная MAX, нужна личная ссылка Елены
+    whatsapp: 'soon',                      // TODO: https://wa.me/ и номер без «+»
+    max: 'soon',                           // TODO: личная ссылка Елены в MAX
     instagram: 'https://www.instagram.com/elena28quantum',
   };
   const METRIKA_ID = '';                   // TODO: номер счётчика Яндекс Метрики
@@ -14,7 +14,12 @@
   document.querySelectorAll('[data-contact]').forEach((a) => {
     const url = CONTACTS[a.dataset.contact];
     const box = a.closest('li, .or') || a; // .or прячется вместе со словом «или»
-    if (url) { a.href = url; a.hidden = false; box.hidden = false; } else box.hidden = true;
+    box.hidden = !url;
+    a.hidden = !url;
+    if (!url || url === 'soon') return;
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
     a.addEventListener('click', () => goal(`click_${a.dataset.contact}`));
   });
   document.querySelector('[data-meta-note]').hidden = !CONTACTS.instagram;
@@ -122,19 +127,10 @@
   window.addEventListener('load', openByHash);
   document.querySelectorAll('.price__item, .faq__item').forEach((el) => el.addEventListener('toggle', () => window.ScrollTrigger?.refresh()));
 
-  /* ---------- 50 / 50: две половины сходятся к границе ---------- */
+  /* ---------- Движение ---------- */
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 641px)', () => {
-      const split = document.querySelector('.fifty__split');
-      if (!split) return;
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: split, start: 'top 85%', end: 'top 30%', scrub: 0.6 },
-      });
-      tl.fromTo('[data-fifty="left"]', { xPercent: -45 }, { xPercent: 0, ease: 'none' }, 0)
-        .fromTo('[data-fifty="right"]', { xPercent: 45 }, { xPercent: 0, ease: 'none' }, 0);
-    });
     if (window.SplitText) gsap.registerPlugin(SplitText);
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -151,14 +147,13 @@
       }
 
       // Фигура первого экрана дополнительно поворачивается от прокрутки
-      gsap.to('.hero__figure', {
+      gsap.to('.intro__spiral', {
         rotation: 40,
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
       });
 
-      // Постоянное движение: зрачок, волны, бегущая строка
-      gsap.to('.hero__dot', { scale: 1.16, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      // Постоянное движение: волны, бегущая строка
       window.Waves?.start(); // волны: js/waves.js
       const track = document.querySelector('.run__track');
       let copy = null;
@@ -359,7 +354,7 @@
 
   const checks = [
     () => setError(form.elements.name, 'e-name',
-      form.elements.name.value.trim() ? '' : 'Напишите, как к вам обращаться.'),
+      form.elements.name.value.trim() ? '' : 'Напишите имя.'),
     () => setError(phone, 'e-phone',
       phoneIsValid() ? '' : 'Проверьте номер: он не подходит для выбранной страны.'),
     () => setError(form.elements.message, 'e-msg',
@@ -404,7 +399,7 @@
       sendBtn.textContent = 'Отправить заявку';
       state.innerHTML = 'Заявка не отправилась: сервер не ответил. Попробуйте ещё раз или '
         + `<a href="${CONTACTS.telegram}" target="_blank" rel="noopener">напишите мне в Telegram</a>`
-        + (CONTACTS.max ? ` или <a href="${CONTACTS.max}" target="_blank" rel="noopener">в MAX</a>.` : '.');
+        + (CONTACTS.max.startsWith('http') ? ` или <a href="${CONTACTS.max}" target="_blank" rel="noopener">в MAX</a>.` : '.');
     }
   });
 })();

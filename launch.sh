@@ -16,9 +16,8 @@ need(){ echo "  нет: $1"; left=1; }
 echo "Проверка перед запуском"
 grep -q 'example\.com' index.html robots.txt sitemap.xml && need "домен (./launch.sh https://домен.ru)"
 grep -q "METRIKA_ID = ''" js/main.js && need "номер Метрики (js/main.js)"
-grep -qE "whatsapp: ''" js/main.js && need "WhatsApp (js/main.js), кнопка пока скрыта"
-grep -qE "max: ''" js/main.js && need "MAX (js/main.js), кнопка пока скрыта"
-grep -qE "max: 'https://max.ru/?'" js/main.js && need "личная ссылка MAX (js/main.js): сейчас кнопки ведут на главную max.ru"
+grep -qE "whatsapp: '(soon)?'" js/main.js && need "номер WhatsApp (js/main.js): значок виден, но никуда не ведёт"
+grep -qE "max: '(soon)?'" js/main.js && need "ссылка MAX (js/main.js): значок виден, но никуда не ведёт"
 if grep -qE "MAIL_TO *= ''" send.php && grep -qE "TG_BOT_TOKEN *= ''|TG_CHAT_ID *= ''" send.php; then need "куда отправлять заявки (send.php): ФОРМА НЕ РАБОТАЕТ"; fi
 grep -q 'data-demo' index.html && need "настоящие отзывы (index.html, блок #otzyvy): СЕЙЧАС ТАМ ПРИДУМАННЫЕ ОБРАЗЦЫ, публиковать нельзя"
 for f in privacy.html consent.html; do n=$(grep -o 'class="blank"' $f | wc -l | tr -d ' '); [ "$n" != 0 ] && need "данные оператора: $f, пропусков $n"; done

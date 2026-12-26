@@ -201,7 +201,7 @@
   }));
 
   document.querySelectorAll('canvas[data-wave]').forEach((el) => {
-    const it = { el, ctx: el.getContext('2d'), visible: false, push: 0, mx: 0, my: 0, turner: el.closest('.hero__figure'), modal: !!el.closest('dialog') };
+    const it = { el, ctx: el.getContext('2d'), visible: false, push: 0, mx: 0, my: 0, turner: el.closest('.intro__spiral'), modal: !!el.closest('dialog') };
     it.pen = makePen(it);
     items.push(it);
     measure(it);
