@@ -1,0 +1,250 @@
+{
+  "browser": "local headless Chrome",
+  "deviceScaleFactor": 1,
+  "views": {
+    "375": {
+      "viewport": {
+        "width": 375,
+        "height": 1000,
+        "dpr": 1
+      },
+      "scrollWidth": 375,
+      "headerRects": [
+        {
+          "theme": "cream",
+          "width": 375,
+          "height": 71,
+          "scrollWidth": 375
+        },
+        {
+          "theme": "burgundy",
+          "width": 375,
+          "height": 71,
+          "scrollWidth": 375
+        }
+      ],
+      "failedImages": [],
+      "sampleSizes": [
+        {
+          "expected": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "expected": 32,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "expected": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "expected": 180,
+          "width": 180,
+          "height": 180
+        },
+        {
+          "expected": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "expected": 32,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "expected": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "expected": 180,
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "monoColors": [
+        "rgb(110, 30, 49)",
+        "rgb(237, 224, 205)"
+      ],
+      "fonts": {
+        "literata": true,
+        "golos": true
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "scrollWidth": 1440,
+      "headerRects": [
+        {
+          "theme": "cream",
+          "width": 1440,
+          "height": 71,
+          "scrollWidth": 1440
+        },
+        {
+          "theme": "burgundy",
+          "width": 1440,
+          "height": 71,
+          "scrollWidth": 1440
+        }
+      ],
+      "failedImages": [],
+      "sampleSizes": [
+        {
+          "expected": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "expected": 32,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "expected": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "expected": 180,
+          "width": 180,
+          "height": 180
+        },
+        {
+          "expected": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "expected": 32,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "expected": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "expected": 180,
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "monoColors": [
+        "rgb(110, 30, 49)",
+        "rgb(237, 224, 205)"
+      ],
+      "fonts": {
+        "literata": true,
+        "golos": true
+      }
+    }
+  },
+  "fileScreenshots": [
+    {
+      "file": "mark.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-mark-svg-cream.png"
+    },
+    {
+      "file": "mark-light.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-mark-light-svg-burgundy.png"
+    },
+    {
+      "file": "logo-horizontal.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-logo-horizontal-svg-cream.png"
+    },
+    {
+      "file": "logo-horizontal-light.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-logo-horizontal-light-svg-burgundy.png"
+    },
+    {
+      "file": "logo-vertical.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-logo-vertical-svg-cream.png"
+    },
+    {
+      "file": "logo-vertical-light.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-logo-vertical-light-svg-burgundy.png"
+    },
+    {
+      "file": "logo-header.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-logo-header-svg-cream.png"
+    },
+    {
+      "file": "logo-header-light.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-logo-header-light-svg-burgundy.png"
+    },
+    {
+      "file": "mark-mono.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-mark-mono-svg-cream.png"
+    },
+    {
+      "file": "mark-mono.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-mark-mono-svg-burgundy.png"
+    },
+    {
+      "file": "mark-16.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-mark-16-svg-cream.png"
+    },
+    {
+      "file": "mark-16-light.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-mark-16-light-svg-burgundy.png"
+    },
+    {
+      "file": "mark-32.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-mark-32-svg-cream.png"
+    },
+    {
+      "file": "mark-32-light.svg",
+      "theme": "burgundy",
+      "screenshot": "checks/check-mark-32-light-svg-burgundy.png"
+    },
+    {
+      "file": "favicon.svg",
+      "theme": "cream",
+      "screenshot": "checks/check-favicon-svg-cream.png"
+    },
+    {
+      "file": "favicon-32.png",
+      "theme": "cream",
+      "screenshot": "checks/check-favicon-32-png-cream.png"
+    },
+    {
+      "file": "favicon-180.png",
+      "theme": "cream",
+      "screenshot": "checks/check-favicon-180-png-cream.png"
+    },
+    {
+      "file": "favicon-512.png",
+      "theme": "cream",
+      "screenshot": "checks/check-favicon-512-png-cream.png"
+    },
+    {
+      "file": "avatar.png",
+      "theme": "burgundy",
+      "screenshot": "checks/check-avatar-png-burgundy.png"
+    }
+  ],
+  "errors": []
+}

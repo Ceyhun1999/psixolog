@@ -1,0 +1,30 @@
+{
+  "design": "1A Собранный фокус",
+  "orbit_min_widths_before": [
+    1.15,
+    1.05
+  ],
+  "orbit_min_widths_final": [
+    1.85,
+    1.75
+  ],
+  "widths_at_64_px": [
+    1.184,
+    1.12
+  ],
+  "widths_in_header_at_300_px": [
+    1.135,
+    1.074
+  ],
+  "ends": "original 1A tapered intersections, rounded at radius 0.55; no detached slivers",
+  "visible_lower_arc_count": 4,
+  "smallest_lower_arc_area": 73.262,
+  "pupil_diameter_main": 25.6,
+  "pupil_clearance_main": 14.5,
+  "micro_pupil_diameters_px": {
+    "16": 6.08,
+    "32": 11.84
+  },
+  "avatar_circle_clearance_px": 171.04,
+  "text": "outlined Literata Italic 400 and Golos Text 400; Cyrillic verified in font-check.json"
+}

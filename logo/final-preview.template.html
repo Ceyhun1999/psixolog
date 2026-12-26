@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ede0cd">
+  <title>Елена Долмат — финальный комплект логотипа</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="intro wrap">
+    <p>Елена Долмат · финальный комплект 1A</p>
+    <h1>Собранный фокус</h1>
+    <p>Усиленные тонкие участки, скруглённые окончания в пересечениях, крупный зрачок. Все надписи в SVG переведены в кривые.</p>
+  </header>
+
+  <section class="header-section" aria-labelledby="header-heading">
+    <div class="wrap"><h2 id="header-heading">Шапка высотой 71 px</h2><p class="explanation">В шапке — знак и имя без подписи. При уменьшении экрана логотип сохраняет размер, навигация сворачивается.</p></div>
+    <div class="headers-proof">
+      <p class="theme-caption wrap">logo-header.svg · кремовый фон</p>
+      <div class="site-header cream" data-header="cream">
+        <img class="header-logo" src="logo-header.svg" width="352" height="80" alt="Елена Долмат">
+        <nav aria-label="Пример разделов сайта"><span>Подход</span><span>Принцип 50/50</span><span>Форматы и стоимость</span><span>Запись</span></nav>
+        <span class="menu-sample" role="img" aria-label="Свёрнутая навигация"><i></i><i></i></span>
+      </div>
+      <p class="theme-caption wrap">logo-header-light.svg · бордовый фон</p>
+      <div class="site-header burgundy" data-header="burgundy">
+        <img class="header-logo" src="logo-header-light.svg" width="352" height="80" alt="Елена Долмат">
+        <nav aria-label="Пример разделов сайта"><span>Подход</span><span>Принцип 50/50</span><span>Форматы и стоимость</span><span>Запись</span></nav>
+        <span class="menu-sample" role="img" aria-label="Свёрнутая навигация"><i></i><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="scales-section" aria-labelledby="scales-heading">
+      <h2 id="scales-heading">Знак в четырёх размерах</h2>
+      <p class="explanation">16 и 32 px — отдельная версия с одной орбитой. От 64 px — основной знак.</p>
+      <div class="scales-grid" id="scales"></div>
+    </section>
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">SVG на своих фонах</h2>
+      <div class="export-grid" id="vectors"></div>
+    </section>
+    <section aria-labelledby="mono-heading">
+      <h2 id="mono-heading">Один цвет через currentColor</h2>
+      <p class="explanation">Тот же файл mark-mono.svg встроен в страницу: его заливка наследует цвет окружения.</p>
+      <div class="export-grid">
+        <figure class="export-card cream" data-export="mark-mono.svg" data-theme="cream"><figcaption>mark-mono.svg · бордо</figcaption><div class="art mark-art mono-art">__MONO_SVG__</div></figure>
+        <figure class="export-card burgundy" data-export="mark-mono.svg" data-theme="burgundy"><figcaption>mark-mono.svg · крем</figcaption><div class="art mark-art mono-art">__MONO_SVG__</div></figure>
+      </div>
+    </section>
+    <section aria-labelledby="small-heading">
+      <h2 id="small-heading">Самостоятельные малые SVG</h2>
+      <div class="export-grid" id="small-vectors"></div>
+    </section>
+    <section aria-labelledby="raster-heading">
+      <h2 id="raster-heading">Favicon и PNG</h2>
+      <p class="explanation">Favicon имеет собственный кремовый фон и использует малую версию с одной орбитой.</p>
+      <div class="export-grid" id="rasters"></div>
+    </section>
+    <section aria-labelledby="avatar-heading">
+      <h2 id="avatar-heading">Аватар 1080 × 1080</h2>
+      <figure class="export-card burgundy avatar-card" data-export="avatar.png" data-theme="burgundy">
+        <figcaption>avatar.png · квадрат и круглая обрезка</figcaption>
+        <div class="avatar-pair"><img src="avatar.png" width="1080" height="1080" alt="Квадратный аватар Елены Долмат"><img class="circle-crop" src="avatar.png" width="1080" height="1080" alt="Аватар после круглой обрезки"></div>
+      </figure>
+    </section>
+    <footer><p>Бордо #6e1e31 · крем #ede0cd. Основной знак и все логотипы имеют прозрачный фон. Favicon и аватар — с собственным фоном.</p><p>Файлы сайта не изменены. Ничего не опубликовано. Состав и результаты проверки — в README.md и validation.json.</p></footer>
+  </main>
+  <script>
+    const forms=[['mark','Знак','mark-art'],['logo-horizontal','Горизонтальный логотип','horizontal-art'],['logo-vertical','Вертикальный логотип','vertical-art'],['logo-header','Знак и имя','header-art']];
+    document.querySelector('#vectors').innerHTML=forms.map(([stem,alt,cls])=>[false,true].map(light=>{
+      const file=stem+(light?'-light':'')+'.svg';return `<figure class="export-card ${light?'burgundy':'cream'}" data-export="${file}" data-theme="${light?'burgundy':'cream'}"><figcaption><a href="${file}">${file}</a></figcaption><div class="art ${cls}"><img src="${file}" alt="${alt}"></div></figure>`;
+    }).join('')).join('');
+    document.querySelector('#scales').innerHTML=[false,true].map(light=>`<div class="scales ${light?'burgundy':'cream'}">${[16,32,64,180].map(size=>{
+      const file=(size<=32?'mark-'+size:'mark')+(light?'-light':'')+'.svg';return `<figure><div><img src="${file}" width="${size}" height="${size}" alt="Знак ${size} пикселей"></div><figcaption>${size} px${size<=32?' · малый':''}</figcaption></figure>`;
+    }).join('')}</div>`).join('');
+    document.querySelector('#small-vectors').innerHTML=[16,32].map(size=>[false,true].map(light=>{
+      const file=`mark-${size}${light?'-light':''}.svg`;return `<figure class="export-card small-card ${light?'burgundy':'cream'}" data-export="${file}" data-theme="${light?'burgundy':'cream'}"><figcaption><a href="${file}">${file}</a></figcaption><div class="small-pair"><div><img src="${file}" width="${size}" height="${size}" alt="Малая версия ${size} пикселей"><span>${size} px</span></div><div><img src="${file}" width="100" height="100" alt="Увеличенный образец малой версии"><span>Увеличено для проверки</span></div></div></figure>`;
+    }).join('')).join('');
+    const rasterFiles=[['favicon.svg',100,'SVG favicon'],['favicon-32.png',32,'PNG 32 × 32'],['favicon-180.png',180,'PNG 180 × 180'],['favicon-512.png',512,'PNG 512 × 512']];
+    document.querySelector('#rasters').innerHTML=rasterFiles.map(([file,size,alt])=>`<figure class="export-card cream" data-export="${file}" data-theme="cream"><figcaption><a href="${file}">${file}</a></figcaption><div class="art raster-art"><img src="${file}" width="${size}" height="${size}" alt="${alt}"></div></figure>`).join('');
+  </script>
+</body>
+</html>

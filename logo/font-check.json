@@ -1,0 +1,19 @@
+{
+  "name": {
+    "text": "Елена Долмат",
+    "glyphs": 12,
+    "weight": 400,
+    "missing": [],
+    "right": 377.0
+  },
+  "tagline": {
+    "text": "бюро психологических разборов",
+    "glyphs": 29,
+    "weight": 400,
+    "missing": [],
+    "right": 352.5
+  },
+  "shaping": "HarfBuzz; Cyrillic; kern on",
+  "tracking_name_em": -0.035,
+  "tracking_tagline_em": 0
+}

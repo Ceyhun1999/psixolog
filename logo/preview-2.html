@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ede0cd">
+  <title>Елена Долмат — доработка смещённых орбит</title>
+  <link rel="icon" type="image/svg+xml" href="revisions/1A-mark-16.svg">
+  <link rel="stylesheet" href="preview-2.css">
+</head>
+<body>
+<main>
+  <header class="intro">
+    <p>Елена Долмат · доработка выбранного направления</p>
+    <h1>Зрачок держит центр.<br>Линии обретают характер.</h1>
+    <p class="lead">Три доработки смещённых орбит рядом с исходным знаком. Контрастные залитые контуры, чистые пересечения, самостоятельная версия для малого размера.</p>
+    <nav class="overview" aria-label="Сравнить варианты">
+      <a href="#original"><span class="over-label">Исходный знак</span><img src="concepts/1-mark.svg" width="164" height="164" alt="Исходный знак с тремя вложенными орбитами"><span>Было</span><small>Одинаковая толщина, малый зрачок</small></a>
+      <a href="#variant-1A"><span class="over-label">1A</span><img src="revisions/1A-mark.svg" width="164" height="164" alt="1A — две пересекающиеся орбиты и крупный зрачок"><span>Собранный фокус</span><small>Две орбиты · компактная форма</small></a>
+      <a href="#variant-1B"><span class="over-label">1B</span><img src="revisions/1B-mark.svg" width="164" height="164" alt="1B — три диагональные орбиты"><span>Косой росчерк</span><small>Три орбиты · сильный контраст</small></a>
+      <a href="#variant-1C"><span class="over-label">1C</span><img src="revisions/1C-mark.svg" width="164" height="164" alt="1C — две открытые орбиты с тонкими окончаниями"><span>Открытый поворот</span><small>Две орбиты · свободные окончания</small></a>
+    </nav>
+    <p class="intro-note">В шапках — знак и имя без подписи. В полной композиции подпись сохранена. В 16 и 32 px — один контур и крупный зрачок.</p>
+  </header>
+  <div id="variants"></div>
+  <footer>
+    <p>Literata Italic 400 и Golos Text 400. Надписи в SVG переведены в кривые; орбиты и зрачок — залитые контуры. Бордо #6e1e31 и крем #ede0cd.</p>
+    <p>Это доработка знака для выбора. Финальный комплект, favicon и аватар пока не готовятся. Исходные файлы сайта и варианты 2–3 не изменены.</p>
+  </footer>
+</main>
+<script>
+  const variants = [
+    {code:'1A',name:'Собранный фокус',description:'Две замкнутые орбиты под разными углами. Крупный зрачок и большой внутренний просвет; компактная форма сохраняет спокойствие исходного направления.',association:'Возможная ассоциация: радужка, диафрагма объектива или переплетённые ленты. Рекомендую этот вариант.'},
+    {code:'1B',name:'Косой росчерк',description:'Три орбиты с диагональным движением и самым выраженным контрастом толщины. Ближе остальных к повороту линий на первом экране сайта.',association:'Возможная ассоциация: вихрь, клубок нитей или декоративный вензель. Сложнее остальных при уменьшении.'},
+    {code:'1C',name:'Открытый поворот',description:'Две пересекающиеся орбиты с открытыми окончаниями. Контуры сходят от плотного росчерка к тонкому перу, оставляя знак легче и свободнее.',association:'Возможная ассоциация: буква «С», незамкнутая печать или росчерк. Из-за открытия справа взгляд слабее собран в центре.'}
+  ];
+  const fullName='Елена Долмат, бюро психологических разборов';
+  function img(code,mode,light,size,alt,cls='') {
+    const dimensions = mode==='horizontal'?'width="405" height="100"':mode==='header'?'width="352" height="80"':`width="${size}" height="${size}"`;
+    return `<img class="${cls}" src="revisions/${code}-${mode}${light?'-light':''}.svg" ${dimensions} alt="${alt}">`;
+  }
+  function oldPanel(light){
+    const suffix=light?'-light':'';
+    return `<div class="old-sample ${light?'burgundy':'cream'}"><p>Исходный знак</p><img class="old-large" src="concepts/1-mark${suffix}.svg" width="140" height="140" alt="Исходная версия"><img class="old-lockup" src="concepts/1-horizontal${suffix}.svg" width="440" height="100" alt="${fullName}"><div class="old-sizes"><figure><img src="concepts/1-mark-small${suffix}.svg" width="16" height="16" alt="Исходная версия, 16 пикселей"><figcaption>16 px</figcaption></figure><figure><img src="concepts/1-mark-small${suffix}.svg" width="32" height="32" alt="Исходная версия, 32 пикселя"><figcaption>32 px</figcaption></figure></div></div>`;
+  }
+  function sample(v,light){
+    return `<div class="sample ${light?'burgundy':'cream'}"><p class="sample-label">${v.code} · ${light?'крем на бордовом':'бордо на кремовом'}</p><div class="large">${img(v.code,'mark',light,180,v.code+' — крупный знак')}</div><div class="lockup">${img(v.code,'horizontal',light,0,fullName)}</div><div class="sizes">${[16,32,64,180].map(size=>`<figure><div>${img(v.code,size<=32?'mark-'+size:'mark',light,size,v.code+', '+size+' пикселей')}</div><figcaption>${size} px${size<=32?' · малый':''}</figcaption></figure>`).join('')}</div></div>`;
+  }
+  function header(v,light){
+    return `<div class="site-header ${light?'burgundy':'cream'}">${img(v.code,'header',light,0,'Елена Долмат','header-logo')}<nav aria-label="Пример навигации"><span>Подход</span><span>Принцип 50/50</span><span>Форматы и стоимость</span><span>Запись</span></nav></div>`;
+  }
+  document.querySelector('#variants').innerHTML=variants.map((v,i)=>`<section class="variant" id="variant-${v.code}" aria-labelledby="title-${v.code}"><div class="variant-heading"><h2 id="title-${v.code}">${v.code}. ${v.name}</h2><div><p>${v.description}</p><p class="association">${v.association}</p></div></div><div class="comparison"><aside class="old-column" ${i===0?'id="original"':''}>${oldPanel(false)}${oldPanel(true)}</aside>${sample(v,false)}${sample(v,true)}</div><div class="header-caption"><span>В шапке сайта · ${v.code}</span><span>Высота 71 px · знак + имя, без подписи</span></div><div class="headers">${header(v,false)}${header(v,true)}</div></section>`).join('');
+  document.fonts.ready.then(()=>{if(location.hash)document.querySelector(location.hash)?.scrollIntoView({behavior:'instant',block:'start'});});
+</script>
+</body>
+</html>

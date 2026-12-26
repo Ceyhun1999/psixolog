@@ -1,0 +1,174 @@
+{
+  "requiredFiles": [
+    "mark.svg",
+    "logo-horizontal.svg",
+    "logo-vertical.svg",
+    "logo-header.svg",
+    "mark-light.svg",
+    "logo-horizontal-light.svg",
+    "logo-vertical-light.svg",
+    "logo-header-light.svg",
+    "mark-mono.svg",
+    "favicon.svg",
+    "favicon-32.png",
+    "favicon-180.png",
+    "favicon-512.png",
+    "avatar.png"
+  ],
+  "svg": [
+    {
+      "file": "favicon.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "logo-header-light.svg",
+      "viewBox": "0 0 352 80",
+      "paths": 2,
+      "valid": true
+    },
+    {
+      "file": "logo-header.svg",
+      "viewBox": "0 0 352 80",
+      "paths": 2,
+      "valid": true
+    },
+    {
+      "file": "logo-horizontal-light.svg",
+      "viewBox": "0 0 405 100",
+      "paths": 3,
+      "valid": true
+    },
+    {
+      "file": "logo-horizontal.svg",
+      "viewBox": "0 0 405 100",
+      "paths": 3,
+      "valid": true
+    },
+    {
+      "file": "logo-vertical-light.svg",
+      "viewBox": "0 0 360 236",
+      "paths": 3,
+      "valid": true
+    },
+    {
+      "file": "logo-vertical.svg",
+      "viewBox": "0 0 360 236",
+      "paths": 3,
+      "valid": true
+    },
+    {
+      "file": "mark-16-light.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "mark-16.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "mark-32-light.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "mark-32.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "mark-light.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "mark-mono.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    },
+    {
+      "file": "mark.svg",
+      "viewBox": "0 0 100 100",
+      "paths": 1,
+      "valid": true
+    }
+  ],
+  "png": [
+    {
+      "file": "favicon-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "backgroundRGB": [
+        237,
+        224,
+        205
+      ],
+      "valid": true
+    },
+    {
+      "file": "favicon-180.png",
+      "size": [
+        180,
+        180
+      ],
+      "backgroundRGB": [
+        237,
+        224,
+        205
+      ],
+      "valid": true
+    },
+    {
+      "file": "favicon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "backgroundRGB": [
+        237,
+        224,
+        205
+      ],
+      "valid": true
+    },
+    {
+      "file": "avatar.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "backgroundRGB": [
+        110,
+        30,
+        49
+      ],
+      "valid": true
+    }
+  ],
+  "cyrillicVerified": true,
+  "sourceSiteUnchanged": true,
+  "previousVariantsUnchanged": true,
+  "backgroundScreenshots": 19,
+  "headersVerifiedAt": [
+    1440,
+    375
+  ],
+  "headerHeight": 71,
+  "monoCurrentColorVerified": true,
+  "notTested": [
+    "Safari",
+    "Firefox",
+    "physical phones",
+    "DPR other than 1"
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ede0cd">
+  <title>Елена Долмат — три направления логотипа</title>
+  <link rel="icon" href="concepts/1-mark-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p>Елена Долмат · бюро психологических разборов</p>
+      <h1>Три способа<br>увидеть суть.</h1>
+      <p class="lead">Один ясный центр. Три самостоятельных знака. Сравнение в цвете, в малом размере и в шапке сайта.</p>
+      <nav class="directions" aria-label="Перейти к направлению">
+        <a href="#orbits"><img src="concepts/1-mark.svg" width="144" height="144" alt="Три смещённые орбиты и зрачок"><span>1. Смещённые орбиты</span><small>От сложности к центру</small></a>
+        <a href="#monogram"><img src="concepts/2-mark.svg" width="144" height="144" alt="Геометрическая монограмма кириллических букв ЕД со зрачком"><span>2. Монограмма «ЕД»</span><small>Личная аналитическая практика</small></a>
+        <a href="#focus"><img src="concepts/3-mark.svg" width="144" height="144" alt="Три линии сходятся к отдельной точке"><span>3. Точка схода</span><small>Разбор, ведущий к ясности</small></a>
+      </nav>
+    </header>
+    <div id="concepts"></div>
+    <footer>
+      <p>Имя — Literata Italic 400, интервал −0,035 em. Подпись — Golos Text 400, строчными, без разрядки. В логотипах весь текст переведён в кривые.</p>
+      <p>Бордо #6e1e31 · крем #ede0cd. Все представленные версии одноцветные. Для 16 и 32 px использована отдельная версия с усиленными линиями; у орбит оставлены два контура.</p>
+      <p>Это страница выбора направления. Финальный комплект, favicon и аватар будут подготовлены после выбора.</p>
+    </footer>
+  </main>
+  <script>
+    const concepts = [
+      { n: 1, id: 'orbits', title: 'Смещённые орбиты', text: 'Три вложенных эллипса постепенно смещаются к зрачку. Небольшая асимметрия сохраняет движение взгляда, а ясный центр собирает форму.', note: 'Ближе всего к образу сайта. Основной кандидат.' },
+      { n: 2, id: 'monogram', title: 'Монограмма «ЕД»', text: 'Кириллические Е и Д собраны в строгую геометрическую конструкцию. Зрачок встроен в пространство Д. Плоская верхняя грань и нижние выносы сохраняют чтение буквы.', note: 'Самое персональное и строгое направление.' },
+      { n: 3, id: 'focus', title: 'Точка схода', text: 'Три самостоятельные линии выпрямляются по мере приближения к точке. Открытая горизонтальная форма показывает ход анализа: от нескольких сценариев к одному ясному выводу.', note: 'Самое лаконичное и открытое направление.' }
+    ];
+    const brandAlt = 'Елена Долмат, бюро психологических разборов';
+    function image(n, type, light, size, alt, cls = '') {
+      return `<img class="${cls}" src="concepts/${n}-${type}${light ? '-light' : ''}.svg" ${size ? `width="${size}" height="${size}"` : 'width="440" height="100"'} alt="${alt}">`;
+    }
+    function panel(c, light) {
+      return `<div class="sample ${light ? 'burgundy' : 'cream'}">
+        <p class="sample-label">${light ? 'Крем на бордовом' : 'Бордо на кремовом'}</p>
+        <div class="large">${image(c.n, 'mark', light, 180, `Знак «${c.title}», 180 пикселей`)}</div>
+        <div class="lockup">${image(c.n, 'horizontal', light, null, brandAlt)}</div>
+        <div class="sizes">${[16,32,64,180].map(size => `<figure><div>${image(c.n, size <= 32 ? 'mark-small' : 'mark', light, size, `Знак ${size} пикселей`)}</div><figcaption>${size} px${size <=32 ? ' · малый' : ''}</figcaption></figure>`).join('')}</div>
+      </div>`;
+    }
+    function header(c, light) {
+      return `<div class="site-header ${light ? 'burgundy' : 'cream'}">
+        ${image(c.n, 'horizontal', light, null, brandAlt, 'header-logo')}
+        <nav aria-label="Пример навигации, ${c.title}"><span>Подход</span><span>Принцип 50/50</span><span>Форматы и стоимость</span><span>Запись</span></nav>
+      </div>`;
+    }
+    document.querySelector('#concepts').innerHTML = concepts.map(c => `<section class="concept" id="${c.id}" aria-labelledby="title-${c.n}">
+      <div class="concept-heading"><h2 id="title-${c.n}">${c.n}. ${c.title}</h2><div><p>${c.text}</p><p class="note">${c.note}</p></div></div>
+      <div class="pair">${panel(c,false)}${panel(c,true)}</div>
+      <div class="header-caption"><span>В шапке сайта</span><span>Высота 71 px · логотип 288 × 65,45 px</span></div>
+      <div class="headers">${header(c,false)}${header(c,true)}</div>
+    </section>`).join('');
+    // Переход по прямой ссылке после создания секций.
+    document.fonts.ready.then(() => {
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView({behavior: 'instant', block: 'start'});
+    });
+  </script>
+</body>
+</html>
