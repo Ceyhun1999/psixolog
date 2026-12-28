@@ -65,32 +65,31 @@
     // Вебвизор выключен: в форме люди пишут личное, записывать это нельзя
     window.ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
   };
-  if (METRIKA_ID) {
-    const answer = store.get('metrika');
-    if (answer === 'yes') startMetrika();
-    if (!answer) {
-      const bar = document.createElement('section');
-      bar.className = 'cookie';
-      bar.setAttribute('aria-label', 'Согласие на статистику');
-      bar.innerHTML = '<p>Можно считать посещения через Яндекс Метрику? Она использует cookie. <a href="privacy.html">Подробнее</a></p>'
-        + '<div><button class="btn btn--wax" type="button" data-answer="yes">Разрешить</button>'
-        + '<button class="btn btn--line" type="button" data-answer="no">Отказаться</button></div>';
-      bar.addEventListener('click', (e) => {
-        const value = e.target.closest('[data-answer]')?.dataset.answer;
-        if (!value) return;
-        store.set('metrika', value);
-        bar.remove();
-        if (value === 'yes') startMetrika();
-      });
-      // Не закрываем первый экран с кнопкой записи: спрашиваем, когда человек начал читать
-      const ask = () => {
-        if (window.scrollY < window.innerHeight * 0.5) return;
-        window.removeEventListener('scroll', ask);
-        document.body.append(bar);
-      };
-      window.addEventListener('scroll', ask, { passive: true });
-      ask();
-    }
+  // Баннер cookie виден всегда. Пока номера Метрики нет, ответ только запоминается, ничего не загружается
+  const answer = store.get('metrika');
+  if (METRIKA_ID && answer === 'yes') startMetrika();
+  if (!answer) {
+    const bar = document.createElement('section');
+    bar.className = 'cookie';
+    bar.setAttribute('aria-label', 'Согласие на статистику');
+    bar.innerHTML = '<p>Можно считать посещения через Яндекс Метрику? Она использует cookie. <a href="privacy.html">Подробнее</a></p>'
+      + '<div><button class="btn btn--wax" type="button" data-answer="yes">Разрешить</button>'
+      + '<button class="btn btn--line" type="button" data-answer="no">Отказаться</button></div>';
+    bar.addEventListener('click', (e) => {
+      const value = e.target.closest('[data-answer]')?.dataset.answer;
+      if (!value) return;
+      store.set('metrika', value);
+      bar.remove();
+      if (METRIKA_ID && value === 'yes') startMetrika();
+    });
+    // Не закрываем первый экран с кнопкой записи: спрашиваем, когда человек начал читать
+    const ask = () => {
+      if (window.scrollY < window.innerHeight * 0.5) return;
+      window.removeEventListener('scroll', ask);
+      document.body.append(bar);
+    };
+    window.addEventListener('scroll', ask, { passive: true });
+    ask();
   }
 
   /* ---------- Кнопка с соцсетями ---------- */
@@ -152,6 +151,8 @@
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
       });
+
+      gsap.to('.intro__dot', { scale: 1.16, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
       // Постоянное движение: волны, бегущая строка
       window.Waves?.start(); // волны: js/waves.js
