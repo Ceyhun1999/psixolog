@@ -5,7 +5,7 @@
  */
 const TG_BOT_TOKEN = '';   // токен бота от @BotFather
 const TG_CHAT_ID   = '';   // id чата Елены (узнать: написать боту и открыть /getUpdates)
-const MAIL_TO      = 'des7979@mail.ru';   // сюда приходят заявки
+const MAIL_TO      = 'elena.dolmat28@bk.ru';   // сюда приходят заявки
 
 header('Content-Type: application/json; charset=utf-8');
 
