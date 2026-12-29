@@ -5,7 +5,7 @@
  */
 const TG_BOT_TOKEN = '';   // токен бота от @BotFather
 const TG_CHAT_ID   = '';   // id чата Елены (узнать: написать боту и открыть /getUpdates)
-const MAIL_TO      = '';   // почта для копии заявки, можно оставить пустой
+const MAIL_TO      = 'des7979@mail.ru';   // сюда приходят заявки
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -32,6 +32,7 @@ $clean = static function (string $key, int $max): string {
 
 $name    = $clean('name', 80);
 $phone   = $clean('phone_full', 30) ?: $clean('phone', 30);
+$contact = $clean('contact', 20);
 $format  = $clean('format', 80);
 $message = $clean('message', 2000);
 $source  = $clean('source', 600);
@@ -44,6 +45,7 @@ if ($name === '' || $message === '' || !$consent || !preg_match('/^\+?[0-9 ()\-]
 $text = "Новая заявка с сайта\n\n"
       . "Имя: {$name}\n"
       . "Телефон: {$phone}\n"
+      . 'Способ связи: ' . (in_array($contact, ['Telegram', 'WhatsApp', 'MAX'], true) ? $contact : 'не выбран') . "\n"
       . 'Формат: ' . ($format !== '' ? $format : 'не выбран') . "\n\n"
       . "Запрос:\n{$message}\n\n"
       . 'Согласие на обработку данных: да, ' . date('d.m.Y H:i T')

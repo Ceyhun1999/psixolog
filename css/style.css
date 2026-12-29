@@ -191,10 +191,8 @@ img, svg { max-width: 100%; display: block; }
 }
 .works dd { align-self: center; max-width: 52ch; color: var(--graphite); }
 
-
 /* Экран 3 */
 .fifty { background: var(--paper); padding-block: var(--gap-section); }
-
 
 .fifty__fit {
   display: grid;
@@ -307,7 +305,6 @@ img, svg { max-width: 100%; display: block; }
   background: var(--ink);
   color: var(--fog);
 }
-.escort__main { display: grid; gap: 1.4rem; align-content: start; }
 .escort__title {
   font-family: var(--serif);
   font-weight: 400;
@@ -315,7 +312,6 @@ img, svg { max-width: 100%; display: block; }
   line-height: 1.12;
   text-wrap: balance;
 }
-.escort__main > p { color: var(--mist); }
 .escort__cost { display: grid; gap: 0.9rem; padding-block: 0.4rem; }
 .escort__cost div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
 .escort__cost dt { color: var(--mist); }
@@ -326,7 +322,6 @@ img, svg { max-width: 100%; display: block; }
   white-space: nowrap;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.escort__main > .escort__rule { color: var(--mist); font-size: 0.975rem; }
 
 .escort__steps { counter-reset: step; display: grid; align-content: start; }
 .escort__steps li {
@@ -508,11 +503,6 @@ img, svg { max-width: 100%; display: block; }
 
 .foot { background: var(--fog); color: var(--graphite); padding-top: 0; }
 
-@media (max-width: 62rem) {
-}
-@media (max-width: 40rem) {
-}
-
 /* ---------- Премиальный слой: движение и декор ---------- */
 html:not(.lenis) { scroll-behavior: smooth; }
 
@@ -573,11 +563,8 @@ html:not(.lenis) { scroll-behavior: smooth; }
 .btn--line::before { background: var(--ink); }
 .btn--line:hover { background: transparent; color: var(--paper); }
 
-
 @media (max-width: 62rem) {
   .decor--rings { right: -9rem; bottom: -10rem; }
-}
-@media (max-width: 62rem) {
 }
 .decor--rings { right: -13rem; bottom: -17rem; }
 @media (max-width: 40rem) {
@@ -630,9 +617,6 @@ canvas.decor--rings { color: var(--fog); }
 @keyframes iris { from { transform: scale(var(--open)); } to { transform: none; } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-@media (min-width: 62.01rem) {
-}
 
 .run__set i { color: var(--brass); }
 
@@ -723,7 +707,6 @@ canvas.decor--rings { color: var(--brass); opacity: 0.6; }
 @media (min-width: 62.01rem) {
   .decor--rings { width: min(46rem, 45vw); right: -11vw; top: -12vw; }
 }
-@media (max-width: 40rem) { .fifty__num { font-size: 52vw; } }
 @media (max-width: 62rem) { .escort { padding-bottom: 11rem; } }
 
 /* ---------- Фиксированная шапка ---------- */
@@ -743,17 +726,6 @@ html { scroll-padding-top: 6rem; }
 
 /* ---------- Портрет Елены в «зрачке» ---------- */
 .method__head { align-items: center; row-gap: clamp(1.5rem, 3vw, 2.5rem); }
-.portrait { position: relative; width: min(100%, 31rem); aspect-ratio: 1; }
-.portrait__halo { position: absolute; inset: 0; width: 100%; height: 100%; }
-.portrait__img {
-  position: absolute;
-  inset: 14%;
-  width: 72%;
-  height: 72%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-@media (max-width: 62rem) { .portrait { justify-self: center; width: min(100%, 27rem); } }
 
 /* ---------- Логотип ---------- */
 .brand { grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; }
@@ -886,8 +858,6 @@ html.is-modal { overflow: hidden; scrollbar-gutter: stable; }
   background: var(--ink);
   color: var(--mist);
 }
-.modal__portrait { width: min(100%, 19rem); align-self: center; }
-.modal__portrait .portrait__halo { color: var(--brass); }
 canvas.modal__sea {
   position: absolute;
   left: 0;
@@ -979,7 +949,6 @@ canvas.modal__sea {
   .modal { padding: 0; }
   .modal__panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100%; width: 100%; }
   .modal__side { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.1rem; padding: 1.25rem 4.25rem 1.5rem 1rem; }
-  .modal__portrait { flex: none; width: 7rem; }
   canvas.modal__sea { height: 7rem; bottom: -2.25rem; opacity: 0.3; }
   .modal__words { padding: 0; gap: 0.5rem; }
   .modal__title { font-size: clamp(1.7rem, 7.6vw, 2.4rem); }
@@ -1001,11 +970,9 @@ canvas.modal__sea {
 }
 @media (max-width: 40rem) {
   .modal__side { padding-block: 0.75rem; }
-  .modal__portrait { width: 5.5rem; }
   .modal__words p { display: none; }
 }
 @media (min-width: 48.01rem) and (max-height: 46rem) {
-  .modal__portrait { width: 13rem; }
   .modal__words { padding-bottom: 4rem; }
 }
 .modal__form .iti--inline-country-selector .iti__country-selector { left: 0; right: auto; width: 14.5rem !important; }
@@ -1017,7 +984,6 @@ canvas.modal__sea {
 
 /* ---------- Призывы к действию ---------- */
 .hero__go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
-.hero__price { font-family: var(--serif); font-size: 1.2rem; white-space: nowrap; font-variant-numeric: lining-nums; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .price__ask a:hover, .faq__more a:hover { text-decoration-thickness: 2px; }
 .fit__go { margin-top: 2rem; }
 h3.price__name { font-weight: 400; }
@@ -1043,8 +1009,6 @@ h3.price__name { font-weight: 400; }
 @media (hover: hover) { .faq__item summary:hover .faq__q { transform: translateX(0.6rem); } }
 @media (prefers-reduced-motion: no-preference) { .faq__item[open] > p { animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); } }
 @media (max-width: 62rem) { .faq__in { grid-template-columns: minmax(0, 1fr); } .faq__more { max-width: none; } }
-
-.field__hint { color: var(--graphite); font-size: 0.925rem; }
 .field--check a { text-underline-offset: 0.2em; }
 [data-contact][hidden], li[hidden], .or[hidden] { display: none; }
 
@@ -1079,7 +1043,6 @@ h3.price__name { font-weight: 400; }
   .cookie { padding: 0.9rem 1rem; }
   .cookie .btn { padding-inline: 0.85rem; }
 }
-@media (min-width: 62.01rem) and (max-width: 75rem) { .hero__base { grid-template-columns: minmax(0, 27rem) minmax(0, 23rem); } }
 
 /* Волна от кнопки соцсетей: бордовое сияние видно на креме, латунное кольцо на бордовом */
 .social__btn::before,
@@ -1106,7 +1069,6 @@ h3.price__name { font-weight: 400; }
 }
 
 /* ---------- Портрет в цветах сайта: голова выходит из круга поверх волн ---------- */
-.portrait__img { inset: -5% 0 auto 1%; width: 98%; height: auto; border-radius: 0; object-fit: contain; }
 .method__go { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem 1.5rem; margin-top: 0.8rem; }
 .method__go p { max-width: 34ch; font-size: 0.975rem; line-height: 1.45; color: var(--graphite); }
 @media (max-width: 40rem) { .method__go { grid-template-columns: minmax(0, 1fr); } }
@@ -1127,7 +1089,7 @@ h3.price__name { font-weight: 400; }
 .field label { font-size: 0.9375rem; }
 .field input[type='text'], .field input[type='tel'], .field select { min-height: 2.875rem; padding-block: 0.55rem; }
 .field textarea, .modal__form .field textarea { min-height: 5.75rem; padding-block: 0.6rem; }
-.field__hint, .field__err { font-size: 0.875rem; line-height: 1.4; }
+.field__err { font-size: 0.875rem; line-height: 1.4; }
 .field--check { gap: 0.2rem 0.65rem; }
 .field--check label { line-height: 1.45; }
 .form__legal { max-width: none; font-size: 0.8125rem; line-height: 1.45; color: var(--graphite); }
@@ -1209,7 +1171,6 @@ h3.price__name { font-weight: 400; }
   .book .form > .field:nth-of-type(1) { grid-column: 1; }
   .book .form > .field:nth-of-type(2) { grid-column: 2; }
   .modal__panel { width: min(100%, 56rem); }
-  .modal__portrait { width: min(100%, 14rem); }
   .modal__title { font-size: 2.6rem; }
   .modal__words { padding-bottom: 5rem; }
   canvas.modal__sea { height: 10rem; }
@@ -1220,18 +1181,14 @@ h3.price__name { font-weight: 400; }
 /* ---------- Сопровождение: компактно, на один экран ---------- */
 .escort { margin-top: clamp(2.5rem, 5vw, 4rem); padding-block: clamp(2.75rem, 5vw, 4.5rem); row-gap: 1.25rem; }
 .escort__title { max-width: 12em; font-size: clamp(2.1rem, 1.3rem + 2.4vw, 3.4rem); line-height: 1; }
-.escort__main { gap: 1.1rem; }
-.escort__main > p { line-height: 1.5; }
 .escort__cost { grid-template-columns: auto auto; justify-content: start; gap: 0.5rem clamp(1.5rem, 3vw, 2.75rem); padding-block: 0.2rem; }
 .escort__cost div { gap: 0.1rem; }
 .escort__cost dt { font-size: 0.9375rem; }
 .escort__cost dd { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); }
-.escort__main > .escort__rule { font-size: 0.9375rem; }
 .escort__steps li { padding: 0.8rem 0 0.8rem 2.6rem; font-size: 1rem; line-height: 1.5; }
 .escort__steps li::before { top: 0.55rem; font-size: 1.45rem; }
 @media (min-width: 62.01rem) {
   .escort__title { grid-column: 1; }
-  .escort__main { grid-column: 1; }
   .escort__steps { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   canvas.decor--rings { width: 24rem; right: -9rem; top: -11rem; opacity: 0.4; }
 }
@@ -1244,8 +1201,6 @@ h3.price__name { font-weight: 400; }
 
 /* ---------- Цена на первом экране: вторая кнопка ---------- */
 .hero__go { gap: 0.75rem; }
-.hero__go .hero__price { font-family: inherit; font-size: inherit; text-decoration: none; }
-@media (max-width: 40rem) { .hero__go .hero__price { width: auto; } } /* справа остаётся место для кнопки чата */
 
 /* ---------- Подвал: компактно, соцсети иконками ---------- */
 .foot { padding-bottom: clamp(1.8rem, 3.6vw, 2.7rem); }
@@ -1399,3 +1354,25 @@ a[data-contact]:not([href]) { cursor: default; }
 .method__text { gap: 1.1rem; }
 .method__text .lead { font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem); line-height: 1.35; }
 .method__text p:not(.lead) { font-size: 1rem; }
+
+/* ---------- Способ связи: три кнопки в одну строку ---------- */
+.form > .field.ways:nth-of-type(n), .modal__form .form > .field.ways:nth-of-type(n), .book .form > .field.ways:nth-of-type(n) { grid-column: 1 / -1; }
+.ways { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ways legend { margin-bottom: 0.2rem; padding: 0; font-weight: 500; font-size: 0.875rem; line-height: 1.45; }
+.ways__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.ways__row label { position: relative; font-size: 0.9375rem; }
+.ways__row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ways__row span { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--graphite); border-radius: 99px; background: var(--paper); transition: background-color 0.2s ease, color 0.2s ease; }
+.ways__row input:hover + span { border-color: var(--ink); }
+.ways__row input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--fog); }
+.ways__row input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ways:has([aria-invalid='true']) span { border-color: var(--error); }
+
+/* ---------- Служебные страницы и ссылки в подвале ---------- */
+.foot__pages { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.plain { display: flex; flex-direction: column; min-height: 100svh; }
+.plain .doc { width: 100%; flex: 1; }
+.foot--plain { padding-block: 1.75rem; font-size: 0.875rem; line-height: 1.5; }
+.foot--plain .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; width: 100%; }
+.foot--plain a { color: var(--fog); text-underline-offset: 0.2em; }
+.doc li ul { margin-top: 0.4rem; }

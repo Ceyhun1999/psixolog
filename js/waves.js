@@ -55,22 +55,6 @@
       }
       ctx.stroke();
     },
-    // Линии вокруг портрета
-    halo(ctx, w, h, t) {
-      const c = w / 2, k = w / 1000;
-      ctx.beginPath();
-      for (let j = 0; j < 15; j++) {
-        const s = j / 14, r = 376 + 84 * s;
-        for (let i = 0; i <= 120; i++) {
-          const a = (TAU * i) / 120;
-          const q = r + 30 * s * WAVE.power * Math.sin(3 * a - t * 0.6 + j * 0.16)
-            + 8 * s * WAVE.power * Math.sin(5 * a + t * 0.45 - j * 0.2);
-          const px = c + k * q * Math.cos(a), py = c + k * q * Math.sin(a);
-          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-        }
-      }
-      ctx.stroke();
-    },
     // Полоса волн во всю ширину
     sea(ctx, w, h, t) {
       const n = 24, amp = h * 0.17 * WAVE.power, z = Math.min(1, 0.55 + w / 2600);
@@ -113,10 +97,6 @@
         const f = (R * 0.72 * it.push * Math.exp(-dd / (R * R))) / Math.sqrt(dd + R * R * 0.02);
         x += dx * f;
         y += dy * f;
-        if (it.keep) { // линии вокруг портрета не заходят под фото
-          const vx = x - it.w / 2, vy = y - it.h / 2, r = Math.hypot(vx, vy) || 1;
-          if (r < it.keep) { x += vx * (it.keep / r - 1); y += vy * (it.keep / r - 1); }
-        }
         if (it.sea) y = y < 14 ? 14 * Math.exp((y - 14) / 14) : y > it.h - 14 ? it.h - 14 * Math.exp((it.h - 14 - y) / 14) : y;
       }
       if (first) { flush(); it.ctx.moveTo(x, y); }
@@ -169,7 +149,6 @@
     it.h = it.el.clientHeight;
     it.sea = it.el.dataset.wave === 'sea';
     it.reach = it.sea ? Math.max(60, it.h * 0.36) : Math.max(36, it.w * 0.16);
-    it.keep = it.el.dataset.wave === 'halo' ? it.w * 0.374 : 0;
     const room = it.sea ? 1 : ROOM; // холст больше фигуры, место в вёрстке прежнее
     it.el.style.transform = room > 1 ? `scale(${room})` : '';
     it.el.width = Math.round(it.w * room * it.dpr);

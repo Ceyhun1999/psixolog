@@ -5,8 +5,8 @@
   // Пустая строка убирает контакт со всего сайта, 'soon' показывает его без ссылки
   const CONTACTS = {
     telegram: 'https://t.me/Elena_99_88',  // из профиля Елены в Telegram
-    whatsapp: 'soon',                      // TODO: https://wa.me/ и номер без «+»
-    max: 'soon',                           // TODO: личная ссылка Елены в MAX
+    whatsapp: 'soon',                      // TODO: ссылка по имени пользователя. Ссылку с номером не ставить: Елена скрывает телефон
+    max: 'https://max.ru/u/f9LHodD0cOK_5EoeUNIh7w-Lhr1sCFIJB2lFBybu7fYdUFE_Qfz4oMJQAUw',
     instagram: 'https://www.instagram.com/elena28quantum',
   };
   const METRIKA_ID = '';                   // TODO: номер счётчика Яндекс Метрики
@@ -65,22 +65,27 @@
     // Вебвизор выключен: в форме люди пишут личное, записывать это нельзя
     window.ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
   };
-  // Баннер cookie виден всегда. Пока номера Метрики нет, ответ только запоминается, ничего не загружается
-  const answer = store.get('metrika');
+  // Баннер cookie. Без Метрики только уведомляет, с Метрикой спрашивает разрешение
+  const key = METRIKA_ID ? 'metrika' : 'cookie-note';
+  const answer = store.get(key);
   if (METRIKA_ID && answer === 'yes') startMetrika();
   if (!answer) {
     const bar = document.createElement('section');
     bar.className = 'cookie';
-    bar.setAttribute('aria-label', 'Согласие на статистику');
-    bar.innerHTML = '<p>Можно считать посещения через Яндекс Метрику? Она использует cookie. <a href="privacy.html">Подробнее</a></p>'
-      + '<div><button class="btn btn--wax" type="button" data-answer="yes">Разрешить</button>'
-      + '<button class="btn btn--line" type="button" data-answer="no">Отказаться</button></div>';
+    bar.setAttribute('aria-label', 'Уведомление о cookie');
+    const more = '<a href="cookies.html">Политика cookie</a>';
+    bar.innerHTML = METRIKA_ID
+      ? `<p>Можно считать посещения через Яндекс Метрику? Она использует cookie. ${more}</p>`
+        + '<div><button class="btn btn--wax" type="button" data-answer="yes">Принять</button>'
+        + '<button class="btn btn--line" type="button" data-answer="no">Отказаться</button></div>'
+      : `<p>Сайт не следит за вами и не ставит рекламные cookie. В браузере хранится только отметка, что вы прочитали это сообщение. ${more}</p>`
+        + '<div><button class="btn btn--wax" type="button" data-answer="ok">Понятно</button></div>';
     bar.addEventListener('click', (e) => {
       const value = e.target.closest('[data-answer]')?.dataset.answer;
       if (!value) return;
-      store.set('metrika', value);
+      store.set(key, value);
       bar.remove();
-      if (METRIKA_ID && value === 'yes') startMetrika();
+      if (value === 'yes') startMetrika();
     });
     // Не закрываем первый экран с кнопкой записи: спрашиваем, когда человек начал читать
     const ask = () => {
@@ -358,6 +363,8 @@
       form.elements.name.value.trim() ? '' : 'Напишите имя.'),
     () => setError(phone, 'e-phone',
       phoneIsValid() ? '' : 'Проверьте номер: он не подходит для выбранной страны.'),
+    () => setError(form.querySelector('[name="contact"]'), 'e-way',
+      form.elements.contact.value ? '' : 'Выберите, где вам ответить.'),
     () => setError(form.elements.message, 'e-msg',
       form.elements.message.value.trim().length >= 20 ? '' : 'Опишите запрос хотя бы в паре предложений.'),
     () => setError(form.elements.consent, 'e-ok',
@@ -365,6 +372,7 @@
   ];
 
   form.addEventListener('input', (e) => {
+    if (e.target.name === 'contact') setError(form.querySelector('[name="contact"]'), 'e-way', '');
     if (e.target.getAttribute('aria-invalid') === 'true') checks.forEach((c) => c());
   });
 
@@ -393,7 +401,7 @@
       if (!res.ok || !json || json.ok !== true) throw new Error('send failed');
       goal('form_sent');
       form.classList.add('form--done');
-      state.textContent = 'Заявка отправлена. Я прочитаю ваш запрос и напишу вам, чтобы коротко познакомиться.';
+      state.textContent = `Заявка отправлена. Напишу вам в ${data.get('contact')}.`;
       state.focus?.();
     } catch (err) {
       sendBtn.disabled = false;
