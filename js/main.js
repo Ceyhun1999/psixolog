@@ -5,7 +5,7 @@
   // Пустая строка убирает контакт со всего сайта, 'soon' показывает его без ссылки
   const CONTACTS = {
     telegram: 'https://t.me/Elena_99_88',  // из профиля Елены в Telegram
-    whatsapp: 'https://wa.me/Elena_99_88', // по имени пользователя, номер телефона не показывать
+    whatsapp: '',                          // временно скрыт: имя @Elena_99_88 ещё не активно. Когда включится: https://wa.me/Elena_99_88 (номер не показывать)
     max: 'https://max.ru/u/f9LHodD0cOK_5EoeUNIh7w-Lhr1sCFIJB2lFBybu7fYdUFE_Qfz4oMJQAUw',
     instagram: 'https://www.instagram.com/elena28quantum',
   };
