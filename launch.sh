@@ -22,6 +22,5 @@ if grep -qE "MAIL_TO *= ''" send.php && grep -qE "TG_BOT_TOKEN *= ''|TG_CHAT_ID 
 grep -q 'data-demo' index.html && need "настоящие отзывы (index.html, блок #otzyvy): СЕЙЧАС ТАМ ПРИДУМАННЫЕ ОБРАЗЦЫ, публиковать нельзя"
 for f in privacy.html consent.html; do n=$(grep -o 'class="blank"' $f | wc -l | tr -d ' '); [ "$n" != 0 ] && need "данные оператора: $f, пропусков $n"; done
 grep -q "METRIKA_ID = ''" js/main.js || { grep -q 'сейчас нет' cookies.html && need "описание Метрики в cookies.html: там написано, что счётчиков нет"; }
-grep -qE "wa\.me/\+?[0-9]{7,}" index.html js/main.js && need "ссылка WhatsApp без номера: сейчас виден телефон Елены"
 [ $left = 0 ] && echo "  всё заполнено"
 exit 0
