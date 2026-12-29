@@ -25,6 +25,9 @@
   document.querySelector('[data-meta-note]').hidden = !CONTACTS.instagram;
 
   /* ---------- Отзывы: родная прокрутка и две кнопки ---------- */
+  // Ссылка для показа клиенту (?primer): отзывы-образцы без пометки. По обычному адресу пометка видна
+  const demoNote = document.querySelector('.says__demo');
+  if (demoNote && new URLSearchParams(location.search).has('primer')) demoNote.hidden = true;
   const says = document.querySelector('.says__list');
   if (says) {
     const steps = document.querySelectorAll('[data-say]');
